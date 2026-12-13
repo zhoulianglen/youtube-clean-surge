@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+playwright-report/
+test-results/
+*.har
+*.p12
+*.pem
+*.conf

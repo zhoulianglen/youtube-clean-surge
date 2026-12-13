@@ -1,0 +1,13 @@
+#!name=YouTube Clean (iOS + Web)
+#!desc=实验版：iOS 二进制接口与 Mac/iOS 网页 JSON 广告清理；网页播放器跳过兜底。未知协议放行，不保证全部广告消失。
+#!version=0.1.0
+#!arguments=debug:false,web_skip:true
+#!arguments-desc=debug：输出清理计数；web_skip：网页播放器出现广告时尝试点击跳过。先禁用其他 YouTube 去广告模块。
+
+[Script]
+len.youtube.api = type=http-response,pattern=^https://(?:(?:www\.|m\.)?youtube\.com|youtubei(?:-att)?\.googleapis\.com)/youtubei/v1/(?:player(?:/ad_break)?|browse|next|search|get_watch)(?:\?|$),requires-body=true,binary-body-mode=true,max-size=8388608,timeout=10,script-path=https://raw.githubusercontent.com/zhoulianglen/youtube-clean-surge/main/YouTubeClean/youtube-clean.js,argument=debug={{{debug}}}&skip={{{web_skip}}}
+len.youtube.html = type=http-response,pattern=^https://(?:www\.|m\.)?youtube\.com/(?:\?|$|(?:watch|playlist|results)(?:\?|$)|(?:feed|shorts|embed)/[^/?]+(?:\?|$)),requires-body=true,binary-body-mode=true,max-size=8388608,timeout=10,script-path=https://raw.githubusercontent.com/zhoulianglen/youtube-clean-surge/main/YouTubeClean/youtube-clean.js,argument=debug={{{debug}}}&skip={{{web_skip}}}
+
+[MITM]
+hostname = %APPEND% youtube.com, www.youtube.com, m.youtube.com, youtubei.googleapis.com, youtubei-att.googleapis.com
+h2 = true

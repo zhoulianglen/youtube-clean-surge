@@ -1,0 +1,10 @@
+#!name=YouTube Clean iOS Legacy Fallback (Experimental)
+#!desc=可选：尝试让原生 App 从 initplayback 回退到 player 接口，须配合主模块；可能转圈或无法播放，出现异常立即关闭。无需给 Mac Chrome 启用。
+#!version=0.1.0
+#!requirement=SYSTEM = 'iOS'
+
+[Script]
+len.youtube.ios.fallback = type=http-request,pattern=^https://[\w.-]+\.googlevideo\.com/initplayback\?(?:[^#]*&)?ack(?:=|&|$),requires-body=false,timeout=5,script-path=https://raw.githubusercontent.com/zhoulianglen/youtube-clean-surge/main/YouTubeClean/ios-fallback.js
+
+[MITM]
+hostname = %APPEND% *.googlevideo.com

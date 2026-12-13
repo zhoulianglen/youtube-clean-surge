@@ -1,0 +1,17 @@
+{
+  "name": "youtube-clean-surge",
+  "version": "0.1.0",
+  "description": "Experimental local YouTube ad filtering for Surge iOS and macOS",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test YouTubeClean/test.cjs",
+    "test:browser": "node YouTubeClean/browser-test.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}
